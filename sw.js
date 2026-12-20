@@ -1,4 +1,4 @@
-const version='b6bd839d13b33819',files=["./assets/742665281543f1ac6d.webp","./assets/043aea19e3bca56312.webp","./assets/cd8e1d603e3d2c26be.glb","./assets/7ff06a592fe5a5011b.webp","./assets/79643302df5aeac8d4.webp","./assets/8b493fdd05167a210e.webp","./assets/2114a37dc9c61c39b0.webp","./assets/83f61ba971056f7705.webp","./assets/6205f612d30a4d68c5.webp","./assets/ffe91bb552cd890d23.woff2","./assets/aa01966de3f608a765.woff2","./assets/a9c88f6fad7d744fd3.js"];
+const version='e1f3e9006967d29c',files=["https://breaktide-squad.liongene96.workers.dev/assets/742665281543f1ac6d.webp","https://breaktide-squad.liongene96.workers.dev/assets/877f0e375f6d94bf56.webp","https://breaktide-squad.liongene96.workers.dev/assets/a78788810f70a32eeb.webp","https://breaktide-squad.liongene96.workers.dev/assets/377de9c58906782364.webp","https://breaktide-squad.liongene96.workers.dev/assets/dcdaa511a2d19f6c04.webp","https://breaktide-squad.liongene96.workers.dev/assets/8f469e2b69061aac09.webp","https://breaktide-squad.liongene96.workers.dev/assets/043aea19e3bca56312.webp","https://breaktide-squad.liongene96.workers.dev/assets/cd8e1d603e3d2c26be.glb","https://breaktide-squad.liongene96.workers.dev/assets/7ff06a592fe5a5011b.webp","https://breaktide-squad.liongene96.workers.dev/assets/79643302df5aeac8d4.webp","https://breaktide-squad.liongene96.workers.dev/assets/8b493fdd05167a210e.webp","https://breaktide-squad.liongene96.workers.dev/assets/2114a37dc9c61c39b0.webp","https://breaktide-squad.liongene96.workers.dev/assets/83f61ba971056f7705.webp","https://breaktide-squad.liongene96.workers.dev/assets/6205f612d30a4d68c5.webp","https://breaktide-squad.liongene96.workers.dev/assets/ccbd9d104579ace055.woff2","https://breaktide-squad.liongene96.workers.dev/assets/aa01966de3f608a765.woff2","https://breaktide-squad.liongene96.workers.dev/assets/e2e12fbea7897d60c1.js"];
 // Project-scoped cache. Never cache room URLs, signaling, or other games.
 const root = self.registration.scope,
   marker = 'breaktide-v3:' + root + ':',
@@ -9,11 +9,14 @@ self.addEventListener('install', (event) =>
     (async () => {
       const cache = await caches.open(current);
       await cache.addAll(
-        [...assets].map((url) => new Request(url, { mode: 'cors', credentials: 'same-origin' })),
+        [...assets].map(
+          (url) => new Request(url, { mode: 'cors', credentials: 'same-origin', cache: 'force-cache' }),
+        ),
       );
       const page = await fetch(root, { cache: 'reload' });
       if (!page.ok) throw Error('cannot cache entry');
-      if (![...assets].every((url) => new URL(url).protocol.startsWith('http'))) throw Error('scheme');
+      const html = await page.clone().text();
+      if (!files.every((path) => html.includes(path))) throw Error('Mismatched asset version');
       await cache.put(root, page);
     })(),
   ),

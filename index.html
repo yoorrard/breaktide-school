@@ -1,10 +1,10 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob: 'self'; font-src 'self'; worker-src 'self' blob:; connect-src 'self' data: blob: wss://0.peerjs.com https://0.peerjs.com 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no,viewport-fit=cover"><title>BREAKTIDE · 브레이크 타이드</title><style>@font-face{font-family:book;font-weight:100 900;src:url(./assets/ffe91bb552cd890d23.woff2)}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://breaktide-squad.liongene96.workers.dev 'sha256-w5P1KESNde4e8TVDnywvW9tQTXY7Q1o9rweqdWtvM00=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://breaktide-squad.liongene96.workers.dev; font-src 'self' https://breaktide-squad.liongene96.workers.dev; worker-src 'self' blob:; connect-src 'self' data: blob: wss://breaktide-squad.liongene96.workers.dev https://breaktide-squad.liongene96.workers.dev; base-uri 'none'; object-src 'none'; form-action 'none'"><meta name="signal" data-cover="https://breaktide-squad.liongene96.workers.dev/assets/043aea19e3bca56312.webp" content="edge" data-server="https://breaktide-squad.liongene96.workers.dev"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no,viewport-fit=cover"><title>BREAKTIDE · 브레이크 타이드</title><style>@font-face{font-family:book;font-weight:100 900;src:url(https://breaktide-squad.liongene96.workers.dev/assets/ccbd9d104579ace055.woff2),url(./assets/ccbd9d104579ace055.woff2)}
 
-@font-face{font-family:race;src:url(./assets/aa01966de3f608a765.woff2)}
+@font-face{font-family:race;src:url(https://breaktide-squad.liongene96.workers.dev/assets/aa01966de3f608a765.woff2),url(./assets/aa01966de3f608a765.woff2)}
 *{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
 body{margin:0;background:#052239;color:#fff;overflow:hidden;font:600 18px/1.42 "Segoe UI",book,sans-serif;--y:#ffda26;--sea:#57fff2;--ink:#071d32}
 button,select,input{font:inherit;color:inherit;outline-offset:4px}button{cursor:pointer;border:0;background:#103956;padding:13px 20px;display:flex;align-items:center;justify-content:center;gap:11px;transition:transform .13s;white-space:nowrap}button:hover{filter:brightness(1.18);transform:translateY(-2px)}button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--sea)}
-#bg,#gfx,#hud,main{position:fixed;width:100%;height:100%;inset:0}#bg{background:linear-gradient(90deg,#00162999,transparent 62%),url(./assets/043aea19e3bca56312.webp) 56% center/cover}
+#bg,#gfx,#hud,main{position:fixed;width:100%;height:100%;inset:0}#bg{background:linear-gradient(90deg,#00162999,transparent 62%),var(--cover,url(https://breaktide-squad.liongene96.workers.dev/assets/043aea19e3bca56312.webp)) 56% center/cover}
 #hud{pointer-events:none}
 main{pointer-events:none}main>*{pointer-events:auto}
 [hidden]{display:none!important}
@@ -309,11 +309,429 @@ details.pauseHelp {
   padding-left: 0;
   font-size: clamp(14px, min(2.2vw, 3.4vh), 28px);
 }
-</style></head><body>
-<div id="bg"></div><img crossorigin="anonymous" id="horizon" hidden src="./assets/7ff06a592fe5a5011b.webp">
-<img crossorigin="anonymous" hidden id="returnArt" src="./assets/742665281543f1ac6d.webp"><div hidden id="fleet" data-src="./assets/cd8e1d603e3d2c26be.glb" data-integrity="sha256-zY4dYD49LCa+gn288f3zg4ID7PnCYY8H8pCsChKzfbc="></div><img crossorigin="anonymous" hidden id="dusk" src="./assets/79643302df5aeac8d4.webp"><img crossorigin="anonymous" hidden id="night" src="./assets/8b493fdd05167a210e.webp"><img crossorigin="anonymous" hidden id="plate" src="./assets/2114a37dc9c61c39b0.webp"><img crossorigin="anonymous" hidden id="normal" src="./assets/83f61ba971056f7705.webp"><img crossorigin="anonymous" hidden id="rough" src="./assets/6205f612d30a4d68c5.webp"><canvas id="gfx" hidden></canvas><canvas id="hud" hidden></canvas>
-<div id="touch" hidden><div id="stick"><i></i></div><button id="shoot">발사</button><button id="leap">점프</button><button id="scope">조준</button><button id="reload">장전</button><button id="quick">대시</button><button id="boost">파동</button><button id="change">교체</button><button id="camera">시점</button></div><button id="pause" class="glass" hidden>Ⅱ</button><div id="surf" hidden></div><main id="menu"><div class="loading">바닷길을 여는 중…</div></main><div id="toast"></div>
-<script crossorigin="anonymous" integrity="sha256-qciPb619dE/TNA84AbTqmZR6RzkM0Fu9jKarIgm0Irc=" src="./assets/a9c88f6fad7d744fd3.js"></script>
+@media(max-width:514px) and (max-height:530px){
+  .card:has(.chapterHead) .stillFrame{height:clamp(85px,25dvh,130px)}
+  .card:has(.chapterHead) .scriptBody{padding-top:9px}
+  .card:has(.chapterHead) .chapterHead{padding-block:9px}
+}
+.voice {
+  --accent: #ffdc51;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  border-left: 4px solid var(--accent);
+  background: linear-gradient(104deg, #14364d, #0e263e);
+  color: #fff;
+  text-align: left;
+  padding: 10px 16px 10px 10px;
+  border-radius: 5px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.voice.nuri {
+  --accent: #5cfff2;
+}
+.voice.archive {
+  --accent: #d9b5ff;
+}
+.voice img {
+  flex: none;
+  display: block;
+  width: 62px;
+  height: 62px;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  object-fit: cover;
+}
+.voiceCopy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  line-height: 1.45;
+  font-size: clamp(15px, 1.45vw, 19px);
+  font-family: book, system-ui;
+}
+.voiceCopy strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-weight: 750;
+  font-size: 0.95em;
+}
+.voiceCopy i {
+  height: 11px;
+  width: 23px;
+  background: currentColor;
+  clip-path: polygon(
+    0 40%,
+    10% 40%,
+    10% 60%,
+    0 60%,
+    0 40%,
+    23% 40%,
+    23% 20%,
+    33% 20%,
+    33% 80%,
+    23% 80%,
+    23% 40%,
+    45% 40%,
+    45% 0,
+    55% 0,
+    55% 100%,
+    45% 100%,
+    45% 40%,
+    67% 40%,
+    67% 23%,
+    77% 23%,
+    77% 77%,
+    67% 77%,
+    67% 40%,
+    90% 40%,
+    90% 34%,
+    100% 34%,
+    100% 66%,
+    90% 66%,
+    90% 40%
+  );
+}
+.card:has(.chapterHead) {
+  width: min(880px, 95vw);
+  padding: 0;
+  border: 1px solid #82e7f34a;
+  border-top: 3px solid #5cfff2;
+  box-shadow: 0 25px 90px #001323bc;
+  background: #051b31;
+}
+.card:has(.chapterHead) h2 {
+  margin: 0;
+}
+.chapterHead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 24px;
+  color: #f1feff;
+  font: 17px book;
+}
+.chapterHead svg {
+  width: 20px;
+  height: 20px;
+  color: #46fff9;
+}
+.chapterHead b {
+  margin-left: auto;
+  font: 21px race;
+  color: #55f7ec;
+  letter-spacing: 2px;
+}
+.stillFrame {
+  position: relative;
+  overflow: hidden;
+  background-color: #08283c;
+  height: min(40dvh, 36vw, 360px);
+}
+.stillFrame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.stillFrame:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -16px 24px -10px #011c32a8;
+}
+.scriptBody {
+  padding: 16px 26px 0;
+}
+.sceneTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  word-break: keep-all;
+}
+.sceneTitle h3 {
+  font: 750 clamp(21px, 3.5vh, 32px)/1.25 book;
+  margin: 0;
+}
+.sceneTitle small {
+  color: #84edea;
+  font-size: 15px;
+}
+.card .scriptBody p {
+  margin: 7px 0 15px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  color: #d2e8f7;
+  word-break: keep-all;
+  line-height: 1.62;
+}
+.card:has(.chapterHead) .actions {
+  margin: 16px 26px 22px;
+  gap: 12px;
+}
+.card:has(#skip) .voice,
+.card:has(#again) .voice {
+  margin: 12px 0 0;
+  gap: 10px;
+  padding: 9px 11px;
+}
+.card:has(#skip) .voice img,
+.card:has(#again) .voice img {
+  width: 45px;
+  height: 45px;
+}
+.card:has(#skip) .voiceCopy,
+.card:has(#again) .voiceCopy {
+  font-size: 15px;
+}
+.card:has(#mission) .pan img {
+  object-position: 50% 45%;
+}
+#radioFeed {
+  position: fixed;
+  top: calc(24px + min(96px, max(72px, 11.5vh)));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(645px, 100vw - 300px);
+  pointer-events: none;
+}
+#radioFeed .voice {
+  padding: 6px 16px 6px 7px;
+  gap: 11px;
+  background: linear-gradient(105deg, #071b32fa, #041a30e8);
+  box-shadow: 0 4px 18px #00102435;
+  border-radius: 6px;
+}
+#radioFeed .voice img {
+  width: 52px;
+  height: 52px;
+}
+#radioFeed .voiceCopy {
+  font-size: clamp(15px, 1.28vw, 18px);
+  line-height: 1.35;
+}
+@media (max-width: 850px) {
+  #radioFeed {
+    max-width: calc(100vw - 196px);
+  }
+}
+@media (max-width: 560px) {
+  .chapterHead {
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+  .chapterHead b {
+    font-size: 18px;
+  }
+  .stillFrame {
+    height: min(51vw, 32dvh);
+  }
+  .scene0 img {
+    object-position: 30% 50%;
+  }
+  .scene2 img {
+    object-position: 40% 50%;
+  }
+  .scriptBody {
+    padding: 14px 15px 0;
+  }
+  .card:has(.chapterHead) .actions {
+    margin: 12px 15px 15px;
+  }
+  .card .scriptBody p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 7px 0 12px;
+  }
+  .voice {
+    gap: 8px;
+    padding: 8px;
+  }
+  .voice img {
+    width: 48px;
+    height: 48px;
+  }
+  .sceneTitle small {
+    font-size: 13px;
+  }
+  #radioFeed {
+    max-width: calc(100vw - 24px);
+    top: 108px;
+  }
+  #radioFeed .voice img {
+    width: 44px;
+    height: 44px;
+  }
+  #radioFeed .voiceCopy {
+    font-size: 14px;
+  }
+}
+@media (max-height: 619px) {
+  #radioFeed {
+    top: 64px;
+    max-width: min(570px, 100vw - 210px);
+  }
+  #radioFeed .voice {
+    padding: 4px 9px 4px 5px;
+    gap: 8px;
+  }
+  #radioFeed .voice img {
+    width: 38px;
+    height: 38px;
+  }
+  #radioFeed .voiceCopy {
+    font-size: 14px;
+    gap: 1px;
+    line-height: 1.28;
+  }
+  .card:has(.chapterHead) .voice img {
+    width: 44px;
+    height: 44px;
+  }
+  .card:has(.chapterHead) .voiceCopy {
+    font-size: 14px;
+  }
+}
+@media (max-height: 619px) and (max-width: 560px) {
+  #radioFeed {
+    top: calc(18px + 15.5vw);
+    max-width: calc(100vw - 28px);
+  }
+  #radioFeed .voiceCopy {
+    font-size: 13px;
+  }
+}
+@media (max-height: 480px) and (min-width: 515px) {
+  .card:has(.chapterHead) {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    width: min(97vw, 865px);
+  }
+  .card:has(.chapterHead) h2 {
+    grid-column: 1/3;
+  }
+  .chapterHead {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .chapterHead b {
+    font-size: 16px;
+  }
+  .stillFrame {
+    height: auto;
+    grid-column: 1;
+    grid-row: 2/4;
+    min-height: 205px;
+  }
+  .stillFrame img {
+    position: absolute;
+    inset: 0;
+  }
+  .scene0 img,
+  .scene2 img {
+    object-position: 29% 50%;
+  }
+  .scriptBody {
+    padding: 8px 14px 0;
+  }
+  .sceneTitle h3 {
+    font-size: 20px;
+  }
+  .sceneTitle small {
+    font-size: 13px;
+  }
+  .card .scriptBody p {
+    margin: 6px 0;
+    font-size: 14px;
+    line-height: 1.42;
+  }
+  .card:has(.chapterHead) .actions {
+    margin: 9px 14px 12px;
+    gap: 8px;
+  }
+  .card:has(.chapterHead) .voice {
+    gap: 7px;
+    padding: 6px;
+  }
+  .card:has(.chapterHead) .actions button {
+    min-height: 36px;
+    padding: 7px 5px;
+  }
+}
+@media (max-height: 375px) {
+  #radioFeed {
+    top: 54px;
+    max-width: calc(100vw - 180px);
+  }
+  #radioFeed .voiceCopy {
+    font-size: 13px;
+  }
+  #radioFeed .voice img {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-height: 420px) and (max-width: 514px) {
+  #radioFeed {
+    max-width: calc(100vw - 132px);
+    top: 56px;
+  }
+  #radioFeed .voice img {
+    display: none;
+  }
+  #radioFeed .voiceCopy {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stillFrame img {
+    animation: revealScene 8s ease-out both;
+  }
+  #radioFeed:not(.still) .voice {
+    animation: listen 0.23s ease-out;
+  }
+  .voiceCopy i {
+    animation: radioPulse 0.75s ease-in-out alternate infinite;
+  }
+  @keyframes revealScene {
+    from {
+      transform: scale(1.055);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes listen {
+    from {
+      transform: translateY(-8px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes radioPulse {
+    from {
+      opacity: 0.65;
+      transform: scaleY(0.64);
+    }
+    to {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+}
+</style><script>addEventListener("error",function(e){var t=e.target;if(t.tagName!=="SCRIPT"||!t.src||new URL(t.src).origin===location.origin)return;var s=document.createElement("script");s.integrity=t.integrity;s.src="./assets/"+t.src.split("/").pop();document.head.append(s)},true)</script></head><body>
+<div id="bg"></div><img crossorigin="anonymous" id="horizon" hidden src="https://breaktide-squad.liongene96.workers.dev/assets/7ff06a592fe5a5011b.webp">
+<img crossorigin="anonymous" hidden id="returnArt" src="https://breaktide-squad.liongene96.workers.dev/assets/742665281543f1ac6d.webp"><img crossorigin="anonymous" id="episode0" hidden alt="" src="https://breaktide-squad.liongene96.workers.dev/assets/877f0e375f6d94bf56.webp"><img crossorigin="anonymous" id="episode1" hidden alt="" src="https://breaktide-squad.liongene96.workers.dev/assets/a78788810f70a32eeb.webp"><img crossorigin="anonymous" id="episode2" hidden alt="" src="https://breaktide-squad.liongene96.workers.dev/assets/377de9c58906782364.webp"><img crossorigin="anonymous" id="haruFace" hidden alt="" src="https://breaktide-squad.liongene96.workers.dev/assets/dcdaa511a2d19f6c04.webp"><img crossorigin="anonymous" id="nuriFace" hidden alt="" src="https://breaktide-squad.liongene96.workers.dev/assets/8f469e2b69061aac09.webp"><div hidden id="fleet" data-src="https://breaktide-squad.liongene96.workers.dev/assets/cd8e1d603e3d2c26be.glb" data-integrity="sha256-zY4dYD49LCa+gn288f3zg4ID7PnCYY8H8pCsChKzfbc="></div><img crossorigin="anonymous" hidden id="dusk" src="https://breaktide-squad.liongene96.workers.dev/assets/79643302df5aeac8d4.webp"><img crossorigin="anonymous" hidden id="night" src="https://breaktide-squad.liongene96.workers.dev/assets/8b493fdd05167a210e.webp"><img crossorigin="anonymous" hidden id="plate" src="https://breaktide-squad.liongene96.workers.dev/assets/2114a37dc9c61c39b0.webp"><img crossorigin="anonymous" hidden id="normal" src="https://breaktide-squad.liongene96.workers.dev/assets/83f61ba971056f7705.webp"><img crossorigin="anonymous" hidden id="rough" src="https://breaktide-squad.liongene96.workers.dev/assets/6205f612d30a4d68c5.webp"><canvas id="gfx" hidden></canvas><canvas id="hud" hidden></canvas>
+<aside id="radioFeed" role="status" aria-live="polite" hidden></aside><div id="touch" hidden><div id="stick"><i></i></div><button id="shoot">발사</button><button id="leap">점프</button><button id="scope">조준</button><button id="reload">장전</button><button id="quick">대시</button><button id="boost">파동</button><button id="change">교체</button><button id="camera">시점</button></div><button id="pause" class="glass" hidden>Ⅱ</button><div id="surf" hidden></div><main id="menu"><div class="loading">바닷길을 여는 중…</div></main><div id="toast"></div>
+<script crossorigin="anonymous" integrity="sha256-4uEvvqeJfWDBy6v2acMrKUuihjMEEOuMzGL516b95Mo=" src="https://breaktide-squad.liongene96.workers.dev/assets/e2e12fbea7897d60c1.js"></script>
 <!-- Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
