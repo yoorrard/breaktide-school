@@ -1,4 +1,4 @@
-const version='b4adeb1a52d185f0',files=["https://breaktide-squad.liongene96.workers.dev/assets/742665281543f1ac6d.webp","https://breaktide-squad.liongene96.workers.dev/assets/877f0e375f6d94bf56.webp","https://breaktide-squad.liongene96.workers.dev/assets/a78788810f70a32eeb.webp","https://breaktide-squad.liongene96.workers.dev/assets/377de9c58906782364.webp","https://breaktide-squad.liongene96.workers.dev/assets/dcdaa511a2d19f6c04.webp","https://breaktide-squad.liongene96.workers.dev/assets/8f469e2b69061aac09.webp","https://breaktide-squad.liongene96.workers.dev/assets/043aea19e3bca56312.webp","https://breaktide-squad.liongene96.workers.dev/assets/cd8e1d603e3d2c26be.glb","https://breaktide-squad.liongene96.workers.dev/assets/7ff06a592fe5a5011b.webp","https://breaktide-squad.liongene96.workers.dev/assets/79643302df5aeac8d4.webp","https://breaktide-squad.liongene96.workers.dev/assets/8b493fdd05167a210e.webp","https://breaktide-squad.liongene96.workers.dev/assets/2114a37dc9c61c39b0.webp","https://breaktide-squad.liongene96.workers.dev/assets/83f61ba971056f7705.webp","https://breaktide-squad.liongene96.workers.dev/assets/6205f612d30a4d68c5.webp","https://breaktide-squad.liongene96.workers.dev/assets/ccbd9d104579ace055.woff2","https://breaktide-squad.liongene96.workers.dev/assets/aa01966de3f608a765.woff2","https://breaktide-squad.liongene96.workers.dev/assets/287706f92eedae8afe.js"];
+const version='2b7bdbae92dade81',files=["https://breaktide-squad.liongene96.workers.dev/assets/742665281543f1ac6d.webp","https://breaktide-squad.liongene96.workers.dev/assets/877f0e375f6d94bf56.webp","https://breaktide-squad.liongene96.workers.dev/assets/a78788810f70a32eeb.webp","https://breaktide-squad.liongene96.workers.dev/assets/377de9c58906782364.webp","https://breaktide-squad.liongene96.workers.dev/assets/dcdaa511a2d19f6c04.webp","https://breaktide-squad.liongene96.workers.dev/assets/8f469e2b69061aac09.webp","https://breaktide-squad.liongene96.workers.dev/assets/043aea19e3bca56312.webp","https://breaktide-squad.liongene96.workers.dev/assets/cd8e1d603e3d2c26be.glb","https://breaktide-squad.liongene96.workers.dev/assets/7ff06a592fe5a5011b.webp","https://breaktide-squad.liongene96.workers.dev/assets/79643302df5aeac8d4.webp","https://breaktide-squad.liongene96.workers.dev/assets/8b493fdd05167a210e.webp","https://breaktide-squad.liongene96.workers.dev/assets/2114a37dc9c61c39b0.webp","https://breaktide-squad.liongene96.workers.dev/assets/83f61ba971056f7705.webp","https://breaktide-squad.liongene96.workers.dev/assets/6205f612d30a4d68c5.webp","https://breaktide-squad.liongene96.workers.dev/assets/7938fa1f2f03704a3e.woff2","https://breaktide-squad.liongene96.workers.dev/assets/aa01966de3f608a765.woff2","https://breaktide-squad.liongene96.workers.dev/assets/542ef7deb2530fda27.js"];
 // Project-scoped cache. Never cache room URLs, signaling, or other games.
 const root = self.registration.scope,
   marker = 'breaktide-v3:' + root + ':',
@@ -13,11 +13,15 @@ self.addEventListener('install', (event) =>
           (url) => new Request(url, { mode: 'cors', credentials: 'same-origin', cache: 'force-cache' }),
         ),
       );
-      const page = await fetch(root, { cache: 'reload' });
-      if (!page.ok) throw Error('cannot cache entry');
-      const html = await page.clone().text();
-      if (!files.every((path) => html.includes(path))) throw Error('Mismatched asset version');
-      await cache.put(root, page);
+      for (const mode of ['force-cache', 'reload']) {
+        const page = await fetch(root, { cache: mode });
+        if (!page.ok) continue;
+        const html = await page.clone().text();
+        if (!files.every((path) => html.includes(path))) continue;
+        await cache.put(root, page);
+        return;
+      }
+      throw Error('Mismatched asset version');
     })(),
   ),
 );
